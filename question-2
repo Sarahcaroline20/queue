@@ -1,0 +1,50 @@
+#include <iostream>
+using namespace std;
+
+#define SIZE 5
+
+int main() {
+    char queue[SIZE];
+    int front = -1, rear = -1;
+    char ch;
+    int choice;
+
+    do {
+        cout << "\n1. Receive Character (Enqueue)";
+        cout << "\n2. Transmit Character (Dequeue)";
+        cout << "\n3. Exit";
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1:
+            if (rear == SIZE - 1) {
+                cout << "UART Buffer Overflow! Queue Full.\n";
+            } else {
+                cout << "Enter received character: ";
+                cin >> ch;
+                if (front == -1)
+                    front = 0;
+                queue[++rear] = ch;
+            }
+            break;
+
+        case 2:
+            if (front == -1 || front > rear) {
+                cout << "UART Buffer Empty! No data to transmit.\n";
+            } else {
+                cout << "Transmitted Character: " << queue[front++] << endl;
+            }
+            break;
+
+        case 3:
+            cout << "Stopping UART simulation.\n";
+            break;
+
+        default:
+            cout << "Invalid choice!\n";
+        }
+    } while (choice != 3);
+
+    return 0;
+}
