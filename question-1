@@ -1,0 +1,61 @@
+#include <iostream>
+using namespace std;
+
+#define SIZE 5
+
+int main() {
+    int queue[SIZE];
+    int front = -1, rear = -1;
+    int choice, value;
+
+    do {
+        cout << "\n1. Enqueue Sensor Reading";
+        cout << "\n2. Dequeue Sensor Reading";
+        cout << "\n3. Display Queue";
+        cout << "\n4. Exit";
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1: // Enqueue
+            if (rear == SIZE - 1) {
+                cout << "Queue Overflow! Cannot add more readings.\n";
+            } else {
+                cout << "Enter temperature value: ";
+                cin >> value;
+                if (front == -1)
+                    front = 0;
+                queue[++rear] = value;
+            }
+            break;
+
+        case 2: // Dequeue
+            if (front == -1 || front > rear) {
+                cout << "Queue Underflow! No readings available.\n";
+            } else {
+                cout << "Dequeued Temperature: " << queue[front++] << endl;
+            }
+            break;
+
+        case 3: // Display
+            if (front == -1 || front > rear) {
+                cout << "Queue is Empty.\n";
+            } else {
+                cout << "Temperature Readings in Queue:\n";
+                for (int i = front; i <= rear; i++)
+                    cout << queue[i] << " ";
+                cout << endl;
+            }
+            break;
+
+        case 4:
+            cout << "Exiting...\n";
+            break;
+
+        default:
+            cout << "Invalid choice!\n";
+        }
+    } while (choice != 4);
+
+    return 0;
+}
